@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { MascotCarousel } from "@/components/MascotCarousel";
 import { getPublicSiteUrl } from "@/lib/site-url";
 import { getRequestCachedSiteSettings } from "@/lib/storefront";
 import { contentFromSettings, resolveAdminSiteSettings } from "@/lib/admin-content";
@@ -22,11 +23,6 @@ const beliefs = [
   { title: "Humble ingredients", body: "Nature already did the hard work. We keep labels short and honest." },
   { title: "Mindful habits", body: "Small, everyday swaps that add up to feeling better." },
   { title: "Joy in every bite", body: "Good-for-you should still be fun. Flavour is non-negotiable." },
-];
-
-const mascots = [
-  { image: "squad-lifter-hq.png", alt: "The Lifter mascot" },
-  { image: "squad-skater-hq.png", alt: "The Skater mascot" },
 ];
 
 export default async function AboutPage() {
@@ -89,9 +85,7 @@ export async function AboutPageContent({ settingsOverride }: { settingsOverride?
     </section> : null}
 
     {visibility.aboutClosing ? <section className="artifact-about-cta" aria-labelledby="about-cta-title">
-      <div className="artifact-about-cta-mascots" aria-hidden="true">
-        {mascots.map((mascot) => <Image key={mascot.image} src={`/assets/${mascot.image}`} alt="" width={180} height={180} sizes="(max-width: 760px) 30vw, 180px" />)}
-      </div>
+      <MascotCarousel />
       <h2 id="about-cta-title">{copy.closingTitle}</h2>
       <Link className="button button-dark" href="/shop">{copy.closingButtonLabel}</Link>
     </section> : null}

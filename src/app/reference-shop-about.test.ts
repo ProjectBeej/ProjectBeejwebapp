@@ -1,6 +1,7 @@
 import { createElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
+import { MascotCarousel } from "@/components/MascotCarousel";
 import Image from "next/image";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -204,9 +205,8 @@ describe("Shop and About match the approved artifact", () => {
       "/assets/himalayan-yoga.jpg",
       "/assets/pudina-pop.jpg",
       "/assets/sprout-single.jpg",
-      "/assets/squad-lifter-hq.png",
-      "/assets/squad-skater-hq.png",
     ]);
+    expect(findElements(children, MascotCarousel)).toHaveLength(1);
     expect(hero && collectLinks(hero)).toHaveLength(0);
     expect(values && collectText(values).join(" ")).toContain("Nature already did the hard work. We keep labels short and honest.");
     expect(text).not.toMatch(/Meet the Beej squad|A story that starts small|Small beginnings can grow into big things/);
