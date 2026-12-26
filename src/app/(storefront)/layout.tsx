@@ -2,6 +2,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { StorefrontSettingsProvider } from "@/components/StorefrontSettingsProvider";
 import { StorefrontNavigationLoader } from "@/components/StorefrontNavigationLoader";
+import { StickyCartBar } from "@/components/StickyCartBar";
 import { PreviewNotice } from "@/components/PreviewNotice";
 import { TrackingProvider } from "@/components/TrackingProvider";
 import { WebVitalsReporter } from "@/components/WebVitalsReporter";
@@ -24,6 +25,7 @@ export default async function StorefrontLayout({ children }: Readonly<{ children
         <SiteHeader settings={settings} />
         <StorefrontNavigationLoader>{children}</StorefrontNavigationLoader>
         <SiteFooter settings={settings} />
+          <StickyCartBar />
       </TrackingProvider>
     </StorefrontSettingsProvider>
   );
